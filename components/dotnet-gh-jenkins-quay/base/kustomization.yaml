@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+commonLabels:         
+  argocd/app-name: dotnet-gh-jenkins-quay
+  janus-idp.io/tekton: dotnet-gh-jenkins-quay
+  backstage.io/kubernetes-id: dotnet-gh-jenkins-quay
+  backstage.io/kubernetes-namespace: tssc-app 
+  app.kubernetes.io/part-of: dotnet-gh-jenkins-quay
+resources:
+  - deployment.yaml
+  - route.yaml
+  - service.yaml
